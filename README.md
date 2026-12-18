@@ -50,31 +50,63 @@ The AI agent is built with **LangChain + LangGraph** and can be backed by **Groq
 
 ### 1.1 Quick Walkthrough
 
-> Save your screenshots in `docs/walkthrough/` using the filenames below to render them inline.
+#### Step 1: Sign In with Google
 
-#### Step 1: Sign In & Open the Project Dashboard
+Open SyncSpace and sign in via Google OAuth 2.0 to start a session and access your project dashboard.
 
-Sign in with Google OAuth to open the SyncSpace landing dashboard. Enter a project name and click **New Project**, or click an existing card under **Your Projects** to resume a saved workspace.
+#### Step 2: Create a New Project
 
-![SyncSpace Project Dashboard](docs/walkthrough/01-project-dashboard.png)
+Enter a project name (for example, `"E-Commerce landing page"`) and click **New Project** to spin up a fresh sandbox seeded with the React + Vite starter template, or select an existing project card under **Your Projects**.
 
-#### Step 2: Provision the Isolated Sandbox Pod
+![Create a new project](docs/walkthrough/02-project-dashboard.png)
 
-While Kubernetes schedules your dedicated pod (`template`, `agent`, and `sync-agent` containers) and restores project files from AWS S3, the loading screen displays *"Starting your sandbox environment…"* until the in-pod agent is ready.
+#### Step 3: Provision the Sandbox
 
-![Sandbox Provisioning Screen](docs/walkthrough/02-sandbox-loading.png)
+A loading screen appears (*"Starting your sandbox environment… Scheduling container • Waiting for agent"*) while Kubernetes provisions your isolated pod (`template`, `agent`, and `sync-agent` containers) and restores any saved files from AWS S3.
 
-#### Step 3: Build with the AI Agent
+![Provision the sandbox](docs/walkthrough/03-sandbox-loading.png)
 
-Inside the three-pane IDE, pick an available model from the **Model** dropdown (Groq, Gemini, or Mistral) and describe what you want in **Ask SyncSpace AI…**. Server-Sent Events stream the assistant's response alongside real-time tool-activity chips as the LangGraph agent runs `list_files`, `read_files`, and `update_files` inside the pod.
+#### Step 4: Explore Your Ready Workspace
 
-![AI Chat and Tool Activity](docs/walkthrough/03-ai-chat-editing.png)
+Once the agent is ready, the three-pane IDE opens with the **Files** explorer on the left, **AI Chat** in the center, and **Preview / Code / Terminal** tabs plus the live preview pane (`<id>.preview.localtest.me`) on the right.
 
-#### Step 4: Inspect the Live Preview, Code & Terminal
+![Your workspace is ready](docs/walkthrough/04-workspace.png)
 
-As files are written, Vite HMR updates the embedded **Preview** tab (`<id>.preview.localtest.me`) automatically. You can click any file in the **File Explorer** to open it in the **Code** tab, or switch to the **Terminal** tab for an interactive `node-pty` shell over Socket.IO.
+#### Step 5: Choose an AI Model
 
-![Live Preview, Code Editor, and Terminal](docs/walkthrough/04-live-preview-ide.png)
+Click the **Model** dropdown next to the chat input and select from the configured providers—**GPT-OSS 120B (Groq)**, **Gemini Flash (Google)**, or **Mistral Small (Mistral)**.
+
+![Choose an AI model](docs/walkthrough/05-choose-model.png)
+
+#### Step 6: Write Your Prompt
+
+Describe what you want to build (e.g., `"Create a simple landing page for a shoe brand"`) in the **Ask SyncSpace AI…** box and click the send button.
+
+![Write your prompt](docs/walkthrough/06-write-prompt.png)
+
+#### Step 7: Watch the AI Build It
+
+The LangGraph agent lists, reads, and updates files directly inside the sandbox pod, posts a detailed summary of every file change in **AI Chat**, and triggers Vite HMR so the live preview updates automatically.
+
+![The AI builds it for you](docs/walkthrough/07-ai-builds.png)
+
+#### Step 8: Review the Changes & Open the Preview
+
+Scroll through the AI's summary of modified files (`src/App.jsx`, `src/App.css`, `src/index.css`, `index.html`) and click the external-link arrow icon in the preview toolbar to open the app in its own browser tab.
+
+![Review the changes and open the preview](docs/walkthrough/08-review-open-preview.png)
+
+#### Step 9: Explore the Live Site
+
+Interact with the generated **AEROSTRIDE** app on `<id>.preview.localtest.me`—use the navigation bar (such as **Innovation**) and click the product hotspots and component tabs to inspect live state updates.
+
+![Explore the live site](docs/walkthrough/09-explore-site.png)
+
+#### Step 10: Browse the Collection & Add to Cart
+
+Switch to **Collection**, choose a shoe size, and click **Add to Bag** to test interactive catalog filtering, size selection, and the live shopping-cart drawer.
+
+![Browse the collection and add to cart](docs/walkthrough/10-collection-cart.png)
 
 ---
 
