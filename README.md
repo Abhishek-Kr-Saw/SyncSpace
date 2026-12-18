@@ -18,6 +18,7 @@
 ## Table of Contents
 
 1. [Executive Summary](#1-executive-summary)
+   - [1.1 Quick Walkthrough](#11-quick-walkthrough)
 2. [Features](#2-features)
 3. [High-Level Architecture](#3-high-level-architecture)
 4. [Microservices Breakdown](#4-microservices-breakdown)
@@ -46,6 +47,34 @@ The AI agent is built with **LangChain + LangGraph** and can be backed by **Groq
 **Target users:** Frontend developers, students, and educators who want a zero-setup coding environment with AI assistance and no local install.
 
 **Core value proposition:** Sign in with Google, start a sandbox in one click, describe what you want in plain English, and watch the AI write the code and hot-reload it live.
+
+### 1.1 Quick Walkthrough
+
+> Save your screenshots in `docs/screenshots/` using the filenames below to render them inline.
+
+#### Step 1: Sign In & Open the Project Dashboard
+
+Sign in with Google OAuth to open the SyncSpace landing dashboard. Enter a project name and click **New Project**, or click an existing card under **Your Projects** to resume a saved workspace.
+
+![SyncSpace Project Dashboard](docs/screenshots/01-project-dashboard.png)
+
+#### Step 2: Provision the Isolated Sandbox Pod
+
+While Kubernetes schedules your dedicated pod (`template`, `agent`, and `sync-agent` containers) and restores project files from AWS S3, the loading screen displays *"Starting your sandbox environment…"* until the in-pod agent is ready.
+
+![Sandbox Provisioning Screen](docs/screenshots/02-sandbox-loading.png)
+
+#### Step 3: Build with the AI Agent
+
+Inside the three-pane IDE, pick an available model from the **Model** dropdown (Groq, Gemini, or Mistral) and describe what you want in **Ask SyncSpace AI…**. Server-Sent Events stream the assistant's response alongside real-time tool-activity chips as the LangGraph agent runs `list_files`, `read_files`, and `update_files` inside the pod.
+
+![AI Chat and Tool Activity](docs/screenshots/03-ai-chat-editing.png)
+
+#### Step 4: Inspect the Live Preview, Code & Terminal
+
+As files are written, Vite HMR updates the embedded **Preview** tab (`<id>.preview.localtest.me`) automatically. You can click any file in the **File Explorer** to open it in the **Code** tab, or switch to the **Terminal** tab for an interactive `node-pty` shell over Socket.IO.
+
+![Live Preview, Code Editor, and Terminal](docs/screenshots/04-live-preview-ide.png)
 
 ---
 
@@ -677,7 +706,6 @@ curl -X PATCH http://<id>.agent.localtest.me/update-files \
 | `GOOGLE_CALLBACK_URL` | OAuth callback URL | Yes |
 | `JWT_SECRET` | Secret for signing JWTs (min 32 characters) | Yes |
 | `FRONTEND_URL` | Where to redirect after login | Yes |
-| `COOKIE_DOMAIN` | Optional cookie domain | No |
 | `RABBITMQ_URL` | AMQP connection URL | Yes |
 
 ### AI Orchestration Service
@@ -902,10 +930,3 @@ Keep real credentials out of git. All secret files in `k8s/` and `.env` are git-
 
 ---
 
-## 17. License
-
-No license has been declared yet. Add a `LICENSE` file (for example MIT or ISC) before publishing or distributing the code.
-
-```
-Copyright (c) 2026 <your name>
-```
