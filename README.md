@@ -50,31 +50,31 @@ The AI agent is built with **LangChain + LangGraph** and can be backed by **Groq
 
 ### 1.1 Quick Walkthrough
 
-> Save your screenshots in `docs/screenshots/` using the filenames below to render them inline.
+> Save your screenshots in `docs/walkthrough/` using the filenames below to render them inline.
 
 #### Step 1: Sign In & Open the Project Dashboard
 
 Sign in with Google OAuth to open the SyncSpace landing dashboard. Enter a project name and click **New Project**, or click an existing card under **Your Projects** to resume a saved workspace.
 
-![SyncSpace Project Dashboard](docs/screenshots/01-project-dashboard.png)
+![SyncSpace Project Dashboard](docs/walkthrough/01-project-dashboard.png)
 
 #### Step 2: Provision the Isolated Sandbox Pod
 
 While Kubernetes schedules your dedicated pod (`template`, `agent`, and `sync-agent` containers) and restores project files from AWS S3, the loading screen displays *"Starting your sandbox environment…"* until the in-pod agent is ready.
 
-![Sandbox Provisioning Screen](docs/screenshots/02-sandbox-loading.png)
+![Sandbox Provisioning Screen](docs/walkthrough/02-sandbox-loading.png)
 
 #### Step 3: Build with the AI Agent
 
 Inside the three-pane IDE, pick an available model from the **Model** dropdown (Groq, Gemini, or Mistral) and describe what you want in **Ask SyncSpace AI…**. Server-Sent Events stream the assistant's response alongside real-time tool-activity chips as the LangGraph agent runs `list_files`, `read_files`, and `update_files` inside the pod.
 
-![AI Chat and Tool Activity](docs/screenshots/03-ai-chat-editing.png)
+![AI Chat and Tool Activity](docs/walkthrough/03-ai-chat-editing.png)
 
 #### Step 4: Inspect the Live Preview, Code & Terminal
 
 As files are written, Vite HMR updates the embedded **Preview** tab (`<id>.preview.localtest.me`) automatically. You can click any file in the **File Explorer** to open it in the **Code** tab, or switch to the **Terminal** tab for an interactive `node-pty` shell over Socket.IO.
 
-![Live Preview, Code Editor, and Terminal](docs/screenshots/04-live-preview-ide.png)
+![Live Preview, Code Editor, and Terminal](docs/walkthrough/04-live-preview-ide.png)
 
 ---
 
